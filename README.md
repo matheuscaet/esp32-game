@@ -3,6 +3,17 @@
 Jogo de nave para a placa **ESP32-2432S028** ("Cheap Yellow Display", tela touch de 2.8", ILI9341).
 Você joga com um **controle de PS4 (DualShock 4) via Bluetooth**.
 
+![Demonstração do jogo](docs/gameplay.gif)
+
+<details>
+<summary>Telas do jogo</summary>
+
+![Telas: inicial, jogando, pausa e fim de jogo](docs/telas.png)
+
+</details>
+
+> As imagens vêm de uma simulação no computador que usa o mesmo desenho, as mesmas cores de 8 bits, a mesma fonte e a mesma lógica do código, com um jogador automático. Na placa real, as cores podem variar um pouco de acordo com a tela.
+
 > Funciona porque o ESP32 clássico tem **Bluetooth Classic (BR/EDR)**, que é o que o controle de PS4 usa.
 > O ESP32-S3, o C3 e o C6 **não** servem, porque têm só BLE.
 
