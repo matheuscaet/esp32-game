@@ -1,9 +1,17 @@
 // Configuração do display e do touch da placa ESP32-2432S028 ("Cheap Yellow Display")
-// Display: ILI9341 320x240 (SPI HSPI) | Touch: XPT2046 resistivo (SPI VSPI)
+// Display: ST7789 ou ILI9341 320x240 (SPI HSPI) | Touch: XPT2046 resistivo (SPI VSPI)
 #pragma once
 
 #define LGFX_USE_V1
 #include <LovyanGFX.hpp>
+
+// Existem versões dessa placa com chips de tela diferentes, mesmo quando o
+// anúncio diz ILI9341. A placa testada usa ST7789 (com o ILI9341 a imagem sai
+// embaralhada). Se a sua placa mostrar a imagem embaralhada ou sem nada,
+// troque para 0 para usar o ILI9341.
+#ifndef DISPLAY_ST7789
+#define DISPLAY_ST7789 1
+#endif
 
 // Algumas versões da placa (principalmente as com 2 portas USB / USB-C)
 // mostram as cores invertidas. Se o fundo aparecer branco em vez de preto,
@@ -18,7 +26,11 @@
 #endif
 
 class LGFX : public lgfx::LGFX_Device {
+#if DISPLAY_ST7789
+  lgfx::Panel_ST7789 _panel;
+#else
   lgfx::Panel_ILI9341 _panel;
+#endif
   lgfx::Bus_SPI _bus;
   lgfx::Light_PWM _light;
   lgfx::Touch_XPT2046 _touch;
@@ -53,7 +65,7 @@ class LGFX : public lgfx::LGFX_Device {
       cfg.offset_rotation = 0;
       cfg.dummy_read_pixel = 8;
       cfg.dummy_read_bits = 1;
-      cfg.readable = true;
+      cfg.readable = false;
       cfg.invert = DISPLAY_INVERTER_CORES;
       cfg.rgb_order = DISPLAY_ORDEM_BGR;
       cfg.dlen_16bit = false;

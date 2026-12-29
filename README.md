@@ -1,6 +1,6 @@
 # Nave Estelar: video game no ESP32 com controle de PS4
 
-Jogo de nave para a placa **ESP32-2432S028** ("Cheap Yellow Display", tela touch de 2.8", ILI9341).
+Jogo de nave para a placa **ESP32-2432S028** ("Cheap Yellow Display", tela touch de 2.8", ST7789 ou ILI9341).
 Você joga com um **controle de PS4 (DualShock 4) via Bluetooth**.
 
 ![Demonstração do jogo](docs/gameplay.gif)
@@ -63,7 +63,7 @@ Para **esquecer os controles pareados**, segure o botão **BOOT** da placa enqua
 |---|---|
 | Cores invertidas (fundo branco) | Em `display_config.h`, mude `DISPLAY_INVERTER_CORES` para `true` |
 | Vermelho e azul trocados | Mude `DISPLAY_ORDEM_BGR` para `true` |
-| Tela branca/sem imagem | Algumas placas USB-C usam o chip ST7789: troque `Panel_ILI9341` por `Panel_ST7789` em `display_config.h` |
+| Tela embaralhada, branca ou sem imagem | A placa pode ter outro chip de tela: em `display_config.h`, troque `DISPLAY_ST7789` de `1` para `0` (ILI9341), ou o contrário |
 | Touch com posição errada | Ajuste `x_min/x_max/y_min/y_max` ou `offset_rotation` do touch em `display_config.h` |
 | Controle não conecta | Confira o Monitor Serial (115200). Segure BOOT ao ligar para limpar pareamentos e pareie de novo |
 
