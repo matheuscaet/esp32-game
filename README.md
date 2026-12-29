@@ -43,6 +43,8 @@ O LED da placa fica verde quando tem um controle conectado e pisca em azul enqua
 3. **Escolha a placa** em *Ferramentas → Placa → esp32_bluepad32 → ESP32 Dev Module*.
 4. Abra `NaveEstelar/NaveEstelar.ino`, selecione a porta USB e clique em **Carregar**.
 
+> **Chip da tela:** o código vem configurado para o **ST7789**, o chip da placa testada. Algumas placas vêm com **ILI9341**, mesmo quando o anúncio diz outra coisa. Se a imagem sair embaralhada ou a tela ficar sem imagem, mude `DISPLAY_ST7789` para `0` em `NaveEstelar/display_config.h` e grave de novo.
+
 > Se o upload não começar, segure o botão **BOOT** da placa enquanto aparece "Connecting...".
 
 ## Parear o controle de PS4
